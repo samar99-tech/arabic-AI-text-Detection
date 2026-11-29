@@ -210,9 +210,12 @@ if __name__ == "__main__":
   df = add_statistics(df)
   print(get_summary(df).round(3))
   print(top_ngrams(df[df["label"] == 1]["text_no_stopwords"],2,10))
-  df = add_features(df)
   train, val, test = split_data(df)
   print("train:", train.shape, "val:", val.shape, "test:", test.shape)
+  train = add_features(train.copy())
+  val = add_features(val.copy())
+  test = add_features(test.copy())
+  
   
 
 
