@@ -9,8 +9,7 @@ from sklearn.svm import SVC
 from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
-from sklearn.metrics import (accuracy_score, precision_score, recall_score,
-                             f1_score, roc_auc_score)
+from sklearn.metrics import (accuracy_score, precision_score, recall_score, f1_score, roc_auc_score)
 
 #the five features
 COLS = ["f13_hapax", "f35_paragraphs", "f57_count", "f79_burstiness", "f101_diacritics"]
@@ -87,5 +86,19 @@ def compare_models(models, y):
     results = [evaluate_model(name, model, X, y) for name, (model, X) in models.items()]
     return pd.DataFrame(results).round(3)
 
+#error analysis
+def get_errors(test_df, pred):
+    df = test_df.copy()
+    df["pred"] = pred
+    return df[df["pred"] != df["label"]]
 
+#feature importance from Random Forest
+def feature_importance(rf_model, cols=COLS):
+    return pd.Series(rf_model.feature_importances_, index=cols).sort_values(ascending=False)
 
+#saving
+def save_model(model, path):
+    joblib.dump(model, path)
+
+def load_model(path):
+    return joblib.load(path)
