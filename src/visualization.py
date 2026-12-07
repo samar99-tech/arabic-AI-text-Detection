@@ -3,6 +3,7 @@ from collections import Counter
 from wordcloud import WordCloud
 import arabic_reshaper
 from bidi.algorithm import get_display
+from sklearn.metrics import ConfusionMatrixDisplay
 
 #phase 1: class destribution
 def plot_class_distribution(df):
@@ -52,5 +53,22 @@ def make_cloud(texts, title, font_path="Amiri-Regular.tff"):
       title.replace(" ","_") + ".png",
       dpi=150, bbox_inches="tight", pad_inches=0.2)
   plt.show()
+
+#phase 4: confusion matrices
+def plot_confusion_matrices(models, y):
+    fig, axes = plt.subplots(1, len(models), figsize=(5 * len(models), 4))
+    for ax, (name, (model, X)) in zip(axes, models.items()):
+        ConfusionMatrixDisplay.from_predictions(y, model.predict(X), display_labels=["Human", "AI"], ax=ax)
+        ax.set_title(name)
+    plt.tight_layout()
+    plt.savefig("confusion_matrices.png", dpi=150, bbox_inches="tight")
+    plt.show()
+
+#phase 5: feature importance
+def plot_feature_importance(importance):
+    importance.sort_values().plot(kind="barh")
+    plt.title("Random Forest feature importance")
+    plt.xlabel("importance")
+    plt.show()
 
 
