@@ -64,11 +64,6 @@ def plot_confusion_matrices(models, y):
     plt.savefig("confusion_matrices.png", dpi=150, bbox_inches="tight")
     plt.show()
 
-#phase 5: feature importance
-def plot_feature_importance(importance):
-    importance.sort_values().plot(kind="barh")
-    plt.title("Random Forest feature importance")
-    plt.xlabel("importance")
-    plt.show()
+
 
 
