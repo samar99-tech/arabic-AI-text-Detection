@@ -69,4 +69,23 @@ def train_neural_network(E_train, y_train):
     model.fit(E_train, y_train)
     return model
 
+#evaluation: accuracy, macro precision, macro recall, macro F1 and ROC-AUC
+def evaluate_model(name, model, X, y):
+    pred = model.predict(X)
+    prob = model.predict_proba(X)[:, 1]
+    return {
+        "Model": name,
+        "Accuracy": accuracy_score(y, pred),
+        "Precision": precision_score(y, pred, average="macro"),
+        "Recall": recall_score(y, pred, average="macro"),
+        "F1": f1_score(y, pred, average="macro"),
+        "ROC-AUC": roc_auc_score(y, prob),
+    }
+
+
+def compare_models(models, y):
+    results = [evaluate_model(name, model, X, y) for name, (model, X) in models.items()]
+    return pd.DataFrame(results).round(3)
+
+
 
