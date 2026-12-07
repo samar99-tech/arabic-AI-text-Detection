@@ -176,7 +176,7 @@ def burstiness(t):
         return 0
     return np.std(lengths) / np.mean(lengths)
 
-# 
+# f101
 def diacritic_ratio(t):
     t = str(t)
     if len(t) == 0:
