@@ -1,4 +1,5 @@
-data dictionary
+Data Dictionary 
+Phase 1:
 data/raw/raw_data.csv
 one row = 5 columns (human abstracts + four AI-generated models)
 
@@ -18,4 +19,28 @@ one row = 3 columns (one text = one label (0/1) one source(human/ Al models))
 | text | text | the arabic abstract |
 | label | int | 0 = human, 1 = AI-generated |
 | source | category | human, allam, jais, llama, or openai |
+
+Phase 2:
+data/processed/processed_data.csv
+one row = 7 columns (text, label, source, text_no_tashkeel, text_normalized, text_no_stopwords and text_stemmed
+
+| column | description |
+|---|---|
+| text_no_tashkeel | text after removing tashkeel |
+| text_normalized | text after normalization |
+| text_no_stopwords | text after removing stopwords |
+| text_stemmed | text after stemming |
+
+Phase 3:
+data/processed/train.csv, val.csv and test.csv
+one row = 9 columns (text, label, source,  and six features)
+
+| column | type | description |
+|---|---|---|
+| f13_hapax | float | words that appear once / total words |
+| f35_paragraphs | int | number of paragraphs |
+| f57_count | int | number of words in top 50 predictions of AraGPT2 |
+| f57_ratio | float | f57_count / total tokens (not used in the models |
+| f79_burstiness | float| standard deviation / mean of sentence length |
+| f101_diacritics | float | diacritized characters / total characters |
 
