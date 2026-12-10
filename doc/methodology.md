@@ -48,4 +48,5 @@ five stylometric features were extracted (averages on the training set):
 the features were saved in train.csv, val.csv, and test
 
 Phase 4: model building, training and evaluation
-
+imbalanced classes:
+handled with equal priors in Naive Bayes and balanced class weights in Random Forest and SVM. macro F1was used as the main metric beacuse the classes are imbalanced : a model that always predicts AI would reach 80% accuracy, while mactro F1 gives both classes equal weight
