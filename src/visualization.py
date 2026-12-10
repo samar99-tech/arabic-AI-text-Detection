@@ -32,7 +32,7 @@ def plot_length_distribution(df):
 #word clouds:
 reshaper = arabic_reshaper.ArabicReshaper(configuration={"support_ligatures": False})
 
-def make_cloud(texts, title, font_path="Amiri-Regular.tff"):
+def make_cloud(texts, title, font_path="Amiri-Regular.ttf"):
   words = " ".join(texts).split()
   freq = Counter(words)
 
