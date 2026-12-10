@@ -19,14 +19,14 @@ Phase 2: data preprocessing and EDA
 | --- | --- | --- | --- | --- |
 | human | 119.164 | 5.234 | 58.916 | 0.815 |
 | AI | 104.465 | 5.441 | 19.742 | 0.767 |
-n-grams: AI texts repeat the same opening phrases such as( "يتناول البحث" ) 2714 times and ( "يهدف البحث" ) 2385 times
-figures: bar chart of text statistics, text length distribution and a word cloud for each class
 
-findings:
-human texts have longer sentences and richer vocaboluray than AI texts
+- n-grams: AI texts repeat the same opening phrases such as( "يتناول البحث" ) 2714 times and ( "يهدف البحث" ) 2385 times
+- figures: bar chart of text statistics, text length distribution and a word cloud for each class
+
+- findings: human texts have longer sentences and richer vocaboluray than AI texts
 
 Phase 3: feature engineering
-data split: stratified split into three parts (random_state = 42), so each part keeps the same class ratio
+- data split: stratified split into three parts (random_state = 42), so each part keeps the same class ratio
 five stylometric features were extracted (averages on the training set):
 
 | part | percentage | texts | human | AI |
@@ -48,5 +48,27 @@ five stylometric features were extracted (averages on the training set):
 the features were saved in train.csv, val.csv, and test
 
 Phase 4: model building, training and evaluation
-imbalanced classes:
+- imbalanced classes:
 handled with equal priors in Naive Bayes and balanced class weights in Random Forest and SVM. macro F1was used as the main metric beacuse the classes are imbalanced : a model that always predicts AI would reach 80% accuracy, while mactro F1 gives both classes equal weight
+
+- baseline (Naive Bayes): f35 was removed ecause it made the model classify most AI textrs as human and macro F1 on validation increased from 0.41 to 0.78
+- Random Forest: tuned on the validation set. best result: 300 trees with on depth limit.
+- SVM: features were scaled with StandardScaler and the model was tuned on the validation set. best result: C=10.
+- neural networks: AraBERT converted each text into a vector of 768 numbers, then a feedforwaord nueral network with two
+- hidden layers (256 and 64 neorons) was trained on these vetors.
+
+final results on the test set:
+| model | accuracy | precision (macro) | recall (macro) | F1 (macro) | ROC-AUC |
+| --- | --- | --- | --- | --- | --- |
+| Naive Bayes (4 features) | 0.851 | 0.775 | 0.726 | 0.746 | 0.837 |
+| Naive Bayes (5 features) | 0.851 | 0.775 | 0.726 | 0.746 | 0.837 |
+| Random Forest | 0.904 | 0.860 | 0.830 | 0.844 | 0.934 |
+| SVM | 0.871 | 0.796 | 0.866 | 0.821 | 0.934 |
+| Neural Network (AraBERT)  | 0.983 | 0.967 | 0.981 | 0.974 | 0.998 |
+
+- best model: neurakl network (AraBERT) 
+- error analysis: the best model made 33 errors out of 1930 texts (13 jais, 11 llama, 9 human)
+all allam and openia texts were classified correctly
+- feature importance (Random Forest) : bursiness was the most important feature(0.371)
+- the trained models were saved in the models folders.
+
