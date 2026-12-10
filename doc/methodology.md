@@ -26,8 +26,15 @@ findings:
 human texts have longer sentences and richer vocaboluray than AI texts
 
 Phase 3: feature engineering
-data split: 70% train (9006), 15% validation (1930) and text (1930), keeping the same class ratio in each part
+data split: stratified split into three parts (random_state = 42), so each part keeps the same class ratio
 five stylometric features were extracted (averages on the training set):
+
+| part | percentage | texts | human | AI |
+| --- | --- | --- | --- | --- |
+| train | 70% | 9006 | 1802 | 7204 |
+| validation | 15% | 1930 | 386 | 1544 |
+| test | 15% | 1930 | 386 | 1544 |
+
 
 
 | the feature | how it was calculated | calculated on | human | AI |
@@ -38,4 +45,5 @@ five stylometric features were extracted (averages on the training set):
 | f79 burstiness | standard deviation / mean of sentence length | original text | 0.327 | 0.261 |
 | f101 diacritic presence ratio | diacritized characters / total characters | original text | 0.0053 | 0.0043 |
 
+the features were saved in train.csv, val.csv, and test
 
