@@ -26,5 +26,6 @@ findings:
 human texts have longer sentences and richer vocaboluray than AI texts
 
 Phase 3: feature engineering
+data split: 70% train (9006), 15% validation (1930) and text (1930), keeping the same class ratio in each part
 
 
