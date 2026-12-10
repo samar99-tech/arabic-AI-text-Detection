@@ -31,7 +31,8 @@ def reshape_data (ds):
             "label":1,
             "source":model
         })
-return pd.DataFrame(rows)
+         
+  return pd.DataFrame(rows)
   
 def check_quality(df):
   print("missing data: ",df.isnull().sum().sum())
@@ -66,10 +67,10 @@ def remove_stopwords(t, stop_set):
 stemmer = ISRIStemmer()
 
 def stem_text(t):
-  return " ".join([stemmer.stem(w) for w in tsplit()])
+  return " ".join([stemmer.stem(w) for w in t.split()])
 
 def preprocess(df):
-  stop_set = bulid_stopwords(t)
+  stop_set = bulid_stopwords("")
   df["text_no_tashkeel"] = df["text"].apply(araby.strip_tashkeel)
   df["text_normalized"] = df["text_no_tashkeel"].apply(normalize)
   df["text_no_stopwords"] = df["text_normalized"].apply(lambda t: remove_stopwords(t, stop_set))
