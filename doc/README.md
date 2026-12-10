@@ -25,10 +25,10 @@ Project Structure:
 setup
 pip install -r requirements.txt
 
-status
-- phase 1: project setup and acquisition [x]
-- phase 2: data preprocessing and EDA [x]
-- phase 3: feature engineering [x]
-- phase 4: modele building, training and evaluation [x]
-- phase 5: analysis, interpretation and reporting [x]
+Project Phases:
+- phase 1: project setup and acquisition 
+- phase 2: data preprocessing and EDA
+- phase 3: feature engineering
+- phase 4: modele building, training and evaluation
+- phase 5: analysis, interpretation and reporting
 
