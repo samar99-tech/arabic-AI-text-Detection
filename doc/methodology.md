@@ -27,5 +27,11 @@ human texts have longer sentences and richer vocaboluray than AI texts
 
 Phase 3: feature engineering
 data split: 70% train (9006), 15% validation (1930) and text (1930), keeping the same class ratio in each part
+five stylometric features were extracted (averages on the training set):
+
+
+| the feature | how it was calculated | calculated on | human | AI |
+| --- | --- | --- | --- | --- |
+| f35 hapax legomena ratio | words that appear once / total words | normalized text | 0.575 | 0.595 |
 
 
