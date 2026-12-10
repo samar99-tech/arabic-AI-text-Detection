@@ -1,9 +1,30 @@
-methodology 
-data acquisition and initial exploration
+Methodology 
+Phase 1: data acquisition and initial exploration
 - download the KFUPM-JRCAI/arabic-generated-abstracts dataset using the Hugging Face 'datasets' library in Google Colab
 - dataset structure: 3 subsets (by_polishing: 2851 / from_title: 2963 / from_title_and_content: 2574 rows), each with five columns
 - selected subset: from_title_and_content
 - labeling: one text per row with binary (human = 0, AI = 1) and a source column.
 - quality check: no missing values, no blanks, only 3 duplicates(in jais source AI model)
 - class distribution: 10296 AI vs 2574 human
+
+Phase 2: data preprocessing and EDA
+- duplicates: the 3 duplicates and thier original were currpted jais output (reeated commas), so all 4 copies were removed (12870 to 12866 texts)
+- tashkeel removal: using the pyarabic library
+- normalization: unify alif, hamza and alif maqsura, then remove tatweel and non-Arabic characters
+- stopwords removal: using the NLTK and Arabic-Stopwords lists together
+- stemming: using the ISRI stemmer
+- the original text and the result of each step were saved in processed_data.csv
+- statistical summary (averages)
+| class | word count | word length | setnence length | type-token ratio |5
+| --- | --- | --- | --- | --- |
+| human | 119.164 | 5.234 | 58.916 | 0.815 |
+| AI | 104.465 | 5.441 | 19.742 | 0.767 |
+n-grams: AI texts repeat the same opening phrases such as( "يتناول البحث" ) 2714 times and ( "يهدف البحث" ) 2385 times
+figures: bar chart of text statistics, text length distribution and a word cloud for each class
+
+findings:
+human texts have longer sentences and richer vocaboluray than AI texts
+
+Phase 3: feature engineering
+
 
