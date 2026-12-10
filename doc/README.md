@@ -26,9 +26,9 @@ setup
 pip install -r requirements.txt
 
 status
-phase 1: project setup and acquisition [x]
-phase 2: data preprocessing and EDA [x]
-phase 3: feature engineering [x]
-phase 4: modele building, training and evaluation [x]
-phase 5: analysis, interpretation and reporting [x]
+- phase 1: project setup and acquisition [x]
+- phase 2: data preprocessing and EDA [x]
+- phase 3: feature engineering [x]
+- phase 4: modele building, training and evaluation [x]
+- phase 5: analysis, interpretation and reporting [x]
 
