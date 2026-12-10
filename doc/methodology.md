@@ -61,7 +61,6 @@ final results on the test set:
 | model | accuracy | precision (macro) | recall (macro) | F1 (macro) | ROC-AUC |
 | --- | --- | --- | --- | --- | --- |
 | Naive Bayes (4 features) | 0.851 | 0.775 | 0.726 | 0.746 | 0.837 |
-| Naive Bayes (5 features) | 0.851 | 0.775 | 0.726 | 0.746 | 0.837 |
 | Random Forest | 0.904 | 0.860 | 0.830 | 0.844 | 0.934 |
 | SVM | 0.871 | 0.796 | 0.866 | 0.821 | 0.934 |
 | Neural Network (AraBERT)  | 0.983 | 0.967 | 0.981 | 0.974 | 0.998 |
