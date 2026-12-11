@@ -40,7 +40,7 @@ five stylometric features were extracted (averages on the training set):
 
 | the feature | how it was calculated | calculated on | human | AI |
 | --- | --- | --- | --- | --- |
-| f15 hapax legomena ratio | words that appear once / total words | normalized text | 0.675 | 0.595 |
+| f13 hapax legomena ratio | words that appear once / total words | normalized text | 0.675 | 0.595 |
 | f35 total paragraphs | number of non-empty lines | original text | 1.000 | 1.559 |
 | f57 top-50 count | number of words found in the top 50 predictions of the AraGPT2 | original text | 107.873 | 97.129 |
 | f79 burstiness | standard deviation / mean of sentence length | original text | 0.327 | 0.261 |
@@ -67,7 +67,7 @@ final results on the test set:
 | Neural Network (AraBERT)  | 0.992 | 0.989 | 0.985 | 0.987 | 0.999 |
 
 - best model: neurakl network (AraBERT) 
-- error analysis: the best model made 16 errors out of 1930 texts (10 jais, 3 llama, 3 human)
+- error analysis: the best model made 16 errors out of 1930 texts (10 human, 3 jais, 3 llama)
 all allam and openia texts were classified correctly
 - feature importance (Random Forest) : bursiness was the most important feature(0.371)
 - the trained models were saved in the models folders.
