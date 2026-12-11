@@ -39,7 +39,7 @@ five stylometric features were extracted (averages on the training set):
 
 | the feature | how it was calculated | calculated on | human | AI |
 | --- | --- | --- | --- | --- |
-| f15 hapax legomena ratio | words that appear once / total words | normalized text | 0.575 | 0.595 |
+| f15 hapax legomena ratio | words that appear once / total words | normalized text | 0.675 | 0.595 |
 | f35 total paragraphs | number of non-empty lines | original text | 1.000 | 1.559 |
 | f57 top-50 count | number of words found in the top 50 predictions of the AraGPT2 | original text | 107.873 | 97.129 |
 | f79 burstiness | standard deviation / mean of sentence length | original text | 0.327 | 0.261 |
@@ -52,9 +52,9 @@ Phase 4: model building, training and evaluation
 handled with equal priors in Naive Bayes and balanced class weights in Random Forest and SVM. macro F1was used as the main metric beacuse the classes are imbalanced : a model that always predicts AI would reach 80% accuracy, while mactro F1 gives both classes equal weight
 
 - baseline (Naive Bayes): f35 was removed ecause it made the model classify most AI textrs as human and macro F1 on validation increased from 0.41 to 0.78
-- Random Forest: tuned on the validation set. best result: 300 trees with on depth limit.
+- Random Forest: tuned on the validation set. best result: 300 trees with no depth limit.
 - SVM: features were scaled with StandardScaler and the model was tuned on the validation set. best result: C=10.
-- neural networks: AraBERT converted each text into a vector of 768 numbers, then a feedforwaord nueral network with two
+- neural networks: AraBERTv02 (bert-bese-arabertv02) converted each text into a vector of 768 numbers, then a feedforwaord nueral network with two
 - hidden layers (256 and 64 neorons) was trained on these vetors.
 
 final results on the test set:
@@ -63,10 +63,10 @@ final results on the test set:
 | Naive Bayes (4 features) | 0.851 | 0.775 | 0.726 | 0.746 | 0.837 |
 | Random Forest | 0.904 | 0.860 | 0.830 | 0.844 | 0.934 |
 | SVM | 0.871 | 0.796 | 0.866 | 0.821 | 0.934 |
-| Neural Network (AraBERT)  | 0.983 | 0.967 | 0.981 | 0.974 | 0.998 |
+| Neural Network (AraBERT)  | 0.992 | 0.989 | 0.985 | 0.987 | 0.999 |
 
 - best model: neurakl network (AraBERT) 
-- error analysis: the best model made 33 errors out of 1930 texts (13 jais, 11 llama, 9 human)
+- error analysis: the best model made 16 errors out of 1930 texts (10 jais, 3 llama, 3 human)
 all allam and openia texts were classified correctly
 - feature importance (Random Forest) : bursiness was the most important feature(0.371)
 - the trained models were saved in the models folders.
