@@ -14,7 +14,8 @@ Phase 2: data preprocessing and EDA
 - stopwords removal: using the NLTK and Arabic-Stopwords lists together
 - stemming: using the ISRI stemmer
 - the original text and the result of each step were saved in processed_data.csv
-- statistical summary (averages)
+- statistical summary (averages):
+  
 | class | word count | word length | setnence length | type-token ratio |
 | --- | --- | --- | --- | --- |
 | human | 119.164 | 5.234 | 58.916 | 0.815 |
