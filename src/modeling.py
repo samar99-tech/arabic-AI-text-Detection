@@ -18,13 +18,19 @@ COLS = ["f13_hapax", "f35_paragraphs", "f57_count", "f79_burstiness", "f101_diac
 COLS_NB = ["f13_hapax", "f57_count", "f79_burstiness", "f101_diacritics"]
 
 
-#baseline
-def train_naive_bayes(X_train, y_train):
+#baseline five features for Naive Bayes
+def train_naive_bayes_5_feature(X_train, y_train):
+    model = GaussianNB(priors=[0.5, 0.5])
+    model.fit(X_train[COLS], y_train)
+    return model
+    
+#baseline four features for Naive Bayes
+def train_naive_bayes_4_feature(X_train, y_train):
     model = GaussianNB(priors=[0.5, 0.5])
     model.fit(X_train[COLS_NB], y_train)
     return model
-
-
+    
+    
 #traditional models
 def train_random_forest(X_train, y_train, n_estimators=300, max_depth=None):
     model = RandomForestClassifier(n_estimators=n_estimators, max_depth=max_depth,
