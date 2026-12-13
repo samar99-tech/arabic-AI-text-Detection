@@ -54,7 +54,7 @@ def make_cloud(texts, title, font_path="Amiri-Regular.ttf"):
       dpi=150, bbox_inches="tight", pad_inches=0.2)
   plt.show()
   
-#learning curve of the neural network
+#phase 4: learning curve of the neural network
 def plot_learning_curve(nn):
     fig, ax = plt.subplots(1, 2, figsize=(12, 4))
     ax[0].plot(nn.loss_curve_)
