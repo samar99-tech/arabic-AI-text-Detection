@@ -45,7 +45,49 @@ def train_svm(X_train, y_train, C=10):
                               probability=True, random_state=42))
     model.fit(X_train, y_train)
     return model
+    
+#Naive Bayes with var_smoothing to reduce the effect of zero variance in f35
+def train_naive_bayes_smoothing(X_train, y_train, var_smoothing=0.1):
+    model = GaussianNB(priors=[0.5, 0.5], var_smoothing=var_smoothing)
+    model.fit(X_train[COLS], y_train)
+    return model
 
+
+#validation: compare the three Naive Bayes experiments
+def compare_naive_bayes(X_train, y_train, X_val, y_val):
+    models = {
+        "5 features": (train_naive_bayes_5_feature(X_train, y_train), COLS),
+        "5 features + var_smoothing": (train_naive_bayes_smoothing(X_train, y_train), COLS),
+        "4 features": (train_naive_bayes_4_feature(X_train, y_train), COLS_NB),
+    }
+    for name, (model, cols) in models.items():
+        f1 = f1_score(y_val, model.predict(X_val[cols]), average="macro")
+        print("Naive Bayes", name, "macro F1:", round(f1, 3))
+
+
+#validation: tune Random Forest
+def tune_random_forest(X_train, y_train, X_val, y_val):
+    best_model, best_f1 = None, 0
+    for n in [100, 300]:
+        for depth in [None, 10, 20]:
+            model = train_random_forest(X_train, y_train, n, depth)
+            f1 = f1_score(y_val, model.predict(X_val), average="macro")
+            print("RF trees:", n, "depth:", depth, "macro F1:", round(f1, 3))
+            if f1 > best_f1:
+                best_model, best_f1 = model, f1
+    return best_model, best_f1
+
+
+#validation: tune SVM
+def tune_svm(X_train, y_train, X_val, y_val):
+    best_model, best_f1 = None, 0
+    for c in [0.1, 1, 10]:
+        model = train_svm(X_train, y_train, C=c)
+        f1 = f1_score(y_val, model.predict(X_val), average="macro")
+        print("SVM C:", c, "macro F1:", round(f1, 3))
+        if f1 > best_f1:
+            best_model, best_f1 = model, f1
+    return best_model, best_f1
 
 #neural network on AraBERT embeddings
 class BertEmbedder:
@@ -73,6 +115,14 @@ def train_neural_network(E_train, y_train):
                           max_iter=200, random_state=42)
     model.fit(E_train, y_train)
     return model
+    
+#overfitting check: training vs validation macro F1
+def check_overfitting(model, X_train, y_train, X_val, y_val):
+    f1_train = f1_score(y_train, model.predict(X_train), average="macro")
+    f1_val = f1_score(y_val, model.predict(X_val), average="macro")
+    print("Train macro F1:", round(f1_train, 3))
+    print("Validation macro F1:", round(f1_val, 3))
+    print("Gap:", round(f1_train - f1_val, 3))
 
 #evaluation: accuracy, macro precision, macro recall, macro F1 and ROC-AUC
 def evaluate_model(name, model, X, y):
