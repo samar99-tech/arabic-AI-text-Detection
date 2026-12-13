@@ -56,7 +56,7 @@ def normalize(t):
   t = re.sub(r"\s+", " " ,t).strip() #repeated spaces to one space
   return t
 
-def bulid_stopwords(t):
+def bulid_stopwords():
   nltk_stop = set(normalize(w) for w in stopwords.words("arabic"))
   ast_stop = set(normalize(w) for w in ast.stopwords_list())
   return nltk_stop | ast_stop
