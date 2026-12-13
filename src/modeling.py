@@ -139,8 +139,10 @@ def compare_models(models, y):
 def get_errors(test_df, pred):
     df = test_df.copy()
     df["pred"] = pred
-    return df[df["pred"] != df["label"]]
-
+    errors = df[df["pred"] != df["label"]]
+    print(errors ["source"].value_counts())
+    return errors
+    
 #feature importance from Random Forest
 def feature_importance(rf_model, cols=COLS):
     return pd.Series(rf_model.feature_importances_, index=cols).sort_values(ascending=False)
