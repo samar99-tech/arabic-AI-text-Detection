@@ -53,7 +53,22 @@ def make_cloud(texts, title, font_path="Amiri-Regular.ttf"):
       title.replace(" ","_") + ".png",
       dpi=150, bbox_inches="tight", pad_inches=0.2)
   plt.show()
-
+  
+#learning curve of the neural network
+def plot_learning_curve(nn):
+    fig, ax = plt.subplots(1, 2, figsize=(12, 4))
+    ax[0].plot(nn.loss_curve_)
+    ax[0].set_title("Training loss")
+    ax[0].set_xlabel("Epoch")
+    ax[0].set_ylabel("Loss")
+    ax[1].plot(nn.validation_scores_)
+    ax[1].set_title("Validation accuracy")
+    ax[1].set_xlabel("Epoch")
+    ax[1].set_ylabel("Accuracy")
+    ax[1].set_ylim(0.9, 1.0)
+    plt.savefig("learning_curve.png", dpi=150, bbox_inches="tight")
+    plt.show()
+  
 #phase 4: confusion matrices
 def plot_confusion_matrices(models, y):
     fig, axes = plt.subplots(1, len(models), figsize=(5 * len(models), 4))
