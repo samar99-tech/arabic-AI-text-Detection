@@ -131,7 +131,6 @@ def evaluate_model(name, model, X, y):
         "ROC-AUC": roc_auc_score(y, prob),
     }
 
-
 def compare_models(models, y):
     results = [evaluate_model(name, model, X, y) for name, (model, X) in models.items()]
     return pd.DataFrame(results).round(3)
