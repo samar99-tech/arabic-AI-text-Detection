@@ -26,6 +26,7 @@ def plot_length_distribution(df):
   df[df["label"]==1]["count_words"].plot(kind="hist",bins=50, alpha=0.4, label="AI", color="red", density=True)
   plt.title("Text length distribution")
   plt.xlabel("word count")
+  plt.ylabel("Density")
   plt.legend()
   plt.show()
 
