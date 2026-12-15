@@ -164,13 +164,15 @@ def top50_count(t, tok, model, device):
     import torch
     ids = tok(str(t), return_tensors="pt", truncation=True, max_length=512).input_ids.to(device)
     if ids.shape[1] < 2:
-        return 0
+        return 0, 0
     with torch.no_grad():
         scores = model(ids).logits[0, :-1]
     real = ids[0, 1:]
     top50 = scores.topk(50, dim=1).indices
     inside = (top50 == real.unsqueeze(1)).any(dim=1)  
-    return int((inside).sum())
+    count = int(inside.sum())
+    return count, count / len(real)
+    
 
 # f79:
 def split_sentences(t):
@@ -195,7 +197,9 @@ def add_features(df):
     df["f13_hapax"] = df["text_normalized"].apply(hapax_ratio)
     df["f35_paragraphs"] = df["text"].apply(count_paragraphs)
     tok, model, device = load_language_model()
-    df["f57_count"] = df["text"].apply(lambda t: top50_count(t, tok, model, device))
+    res = df["text"].apply(lambda t: top50_count(t, tok, model, device))
+    df["f57_count"] = [r[0] for r in res]
+    df["f57_ratio"] = [r[1] for r in res]
     df["f79_burstiness"] = df["text"].apply(burstiness)
     df["f101_diacritics"] = df["text"].apply(diacritic_ratio)
     return df
