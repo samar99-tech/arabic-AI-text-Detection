@@ -126,7 +126,13 @@ def top_ngrams(texts , n=2, top=10):
     for i in range(len(words) - n +1):
       counts[" ".join(words[i:i+n])] +=1
   return counts.most_common(top)   
-
+  
+#data split  
+def split_data(df):
+    train, rest = train_test_split(df, test_size=0.30, stratify=df["label"], random_state=42)
+    val, test = train_test_split(rest, test_size=0.50, stratify=rest["label"], random_state=42)
+    return train, val, test
+  
 # f13:
 def hapax_ratio(t):
     words = str(t).split()
@@ -193,12 +199,6 @@ def add_features(df):
     df["f79_burstiness"] = df["text"].apply(burstiness)
     df["f101_diacritics"] = df["text"].apply(diacritic_ratio)
     return df
-
-
-def split_data(df):
-    train, rest = train_test_split(df, test_size=0.30, stratify=df["label"], random_state=42)
-    val, test = train_test_split(rest, test_size=0.50, stratify=rest["label"], random_state=42)
-    return train, val, test
                                                   
 if __name__ == "__main__":
   ds = load_data()
