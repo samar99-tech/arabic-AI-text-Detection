@@ -168,9 +168,9 @@ def top50_count(t, tok, model, device):
     with torch.no_grad():
         scores = model(ids).logits[0, :-1]
     real = ids[0, 1:]
-    real_scores = scores.gather(1, real.unsqueeze(1))
-    ranks = (scores > real_scores).sum(1)
-    return int((ranks < 50).sum())
+    top50 = scores.topk(50, dim=1).indices
+    inside = (top50 == real.unsqueeze(1)).any(dim=1)  
+    return int((inside).sum())
 
 # f79:
 def split_sentences(t):
